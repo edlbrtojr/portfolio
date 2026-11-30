@@ -7,3 +7,16 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Verificação
+
+O gerenciador é o npm (o lockfile é `package-lock.json`).
+
+```powershell
+npm run lint
+npm run typecheck
+npm test
+npm run build
+```
+
+`npm test` roda `node --test` só em `src/**/*.test.mjs`. Os testes importam o `.ts` direto, com a extensão, e o Node apenas remove os tipos: o código testado não pode depender de sintaxe que precise de transformação (como `enum`).
