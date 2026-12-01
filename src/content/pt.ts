@@ -237,50 +237,70 @@ export const pt: Content = {
       },
     },
     {
-      // Só o que está escrito e medido no repositório em 2026-11-26. O produto
-      // ainda muda de forma (há duas linhas de trabalho, uma com painel em
-      // Next.js e Supabase): por isso a stack lista só o que as duas têm em
-      // comum e o texto não promete preço, cobertura nem data. Estratégia,
-      // concorrentes e a discussão jurídica da spec ficam fora daqui.
+      // Fatos do repositório convokator (pasta BuscaDiarios-v2) e da página
+      // pública em 2026-12-01. O texto anterior descrevia o protótipo só em
+      // Python, de antes do painel. As capturas são da página pública: o painel
+      // logado mostra nomes reais de quem assina e por isso fica de fora.
+      // O texto não promete preço nem data. Estratégia, concorrentes e a
+      // discussão jurídica da spec ficam fora daqui.
       slug: "convokator",
       title: "Convokator",
       toponym: { name: "Convokator", note: "produto próprio" },
       rank: "cidade",
       line: "Avisa quem passou em concurso quando o nome sai no diário oficial.",
       tag: "produto próprio",
-      kicker: "SaaS próprio · em desenvolvimento",
+      kicker: "SaaS próprio · no ar, por convite",
       year: "2026",
       role: "Fundador e desenvolvedor",
       summary:
-        "Quem passa em concurso pode ser convocado meses depois, por um ato publicado só no diário oficial e com prazo curto para responder. O Convokator lê os diários todo dia e avisa quando o nome da pessoa aparece, com o trecho e o link da edição. Está em desenvolvimento, com o Acre como piloto.",
-      stack: ["Python", "httpx", "Aho-Corasick", "poppler", "pytest"],
-      links: [],
-      shots: [],
-      diagram: "gazette-watch",
+        "Quem passa em concurso pode ser convocado meses depois, por um ato publicado só no diário oficial e com prazo curto para responder. O Convokator lê os diários do Acre duas vezes por dia e manda um e-mail quando o nome da pessoa aparece, com o trecho, a página e o link da edição. Está no ar desde novembro de 2026, com acesso por convite.",
+      stack: ["Python", "httpx", "pypdfium2", "Next.js", "React", "TypeScript", "Supabase", "PostgreSQL", "Resend", "pytest", "Vitest"],
+      links: [{ label: "convokator.edilberto.dev.br", href: "https://convokator.edilberto.dev.br" }],
+      shots: [
+        {
+          src: "/images/projects/capturas/convokator-apresentacao.png",
+          alt: "Página de apresentação do Convokator: o título \"Seu nome no diário oficial, avisado por e-mail\" e, ao lado, um recorte de diário com o nome Fulana de Tal da Silva grifado e o carimbo \"alerta enviado\"",
+          width: 2560,
+          height: 1600,
+        },
+        {
+          src: "/images/projects/capturas/convokator-busca.png",
+          alt: "Seção \"A busca que o Ctrl+F não faz\": três recortes de diário mostram o nome quebrado na linha, o nome com e sem acento e a comparação pela palavra inteira",
+          width: 2560,
+          height: 1600,
+        },
+        {
+          src: "/images/projects/capturas/convokator-alerta.png",
+          alt: "Exemplo do e-mail de alerta, com duas ocorrências separadas por diário, cada uma com data, página, trecho e o link para abrir a publicação",
+          width: 2560,
+          height: 1600,
+        },
+      ],
       details: {
         overview:
-          "É a reescrita, como produto, do Busca Diários, um script que eu fiz para procurar termos nos diários oficiais do Acre. A pessoa cadastra o próprio nome e os diários que importam para ela. Todo dia o Convokator baixa as edições novas, extrai o texto página a página e procura o nome. O resumo diz o que achou e também o que foi lido, para que silêncio nunca queira dizer que a busca não rodou.",
+          "É a reescrita, como produto, do Busca Diários, um script que eu fiz para procurar termos nos diários oficiais do Acre. A pessoa cadastra um nome e as formas como ele pode sair escrito. Às 8h e às 14h o Convokator baixa as edições novas do Diário Oficial do Acre, do diário do TJAC, do DJEN e do Querido Diário, e compara cada página com todos os nomes. O que achou vai por e-mail e fica guardado no painel, com o nome grifado no trecho.",
         decisions: [
           {
             problem: "Consultar o site de cada diário para cada pessoa não se sustenta: os sites são lentos e a maioria nem tem busca por nome.",
-            choice: "Cada edição é baixada uma vez, e todos os nomes monitorados são procurados no texto dela numa passada só. O custo cresce com o número de diários, não com o de pessoas.",
+            choice: "Cada edição é baixada uma vez e comparada com os nomes de todos os monitores. O custo cresce com o número de diários, não com o de pessoas.",
           },
           {
-            problem: "PDF de diário parte o nome: quebra de linha, hífen, célula de tabela com o texto da vizinha no meio.",
-            choice: "O nome partido ou colado ainda é achado, e vai marcado como possível em vez de ser descartado. Aviso a mais é só incômodo; convocação perdida é o erro que não pode acontecer.",
+            problem: "O Ctrl+F do leitor de PDF procura a sequência exata de letras. No Diário Oficial do Acre, 76% das páginas têm palavra partida por hífen no fim da linha.",
+            choice: "O texto do diário e o nome cadastrado passam pela mesma limpeza antes da comparação: as metades da palavra se juntam, e acento e caixa alta deixam de contar.",
+          },
+          {
+            problem: "\"Ana de Tal\" não pode disparar com \"Mariana de Tal\", e um sobrenome sozinho casaria com gente demais.",
+            choice: "A comparação é pela palavra inteira, e cada forma do nome precisa ter pelo menos duas palavras.",
           },
           {
             problem: "\"Não achei\" e \"não consegui ler o diário hoje\" são coisas diferentes.",
-            choice: "Cada coleta registra se a edição foi lida, se não houve edição ou se a leitura falhou.",
-          },
-          {
-            problem: "Como saber que nenhum nome está escapando?",
-            choice: "Uma medição roda sobre edições reais e confere se todos os nomes publicados nelas são achados. Ela é repetida a cada mudança na busca.",
+            choice: "Cada rodada registra no banco o resultado de cada fonte. A fonte que falhou aparece em erro no painel, em vez de parecer um dia sem novidade.",
           },
         ],
         results: [
-          "Em desenvolvimento. Já baixa e lê as edições do Diário Oficial do Acre, do Diário da Justiça e do Ministério Público do estado, e acha os nomes nelas.",
-          "O resumo diário por e-mail e o painel de quem assina vêm a seguir.",
+          "No ar desde 27 de novembro de 2026, em convokator.edilberto.dev.br, com o Acre como piloto.",
+          "Em 90 dias, o Diário Oficial do Acre publicou 75 edições e 11.419 páginas. Todas são lidas, inclusive a seção dos 22 municípios.",
+          "Cada pessoa acompanha até 10 nomes, com até 5 formas de escrita para cada um.",
         ],
       },
     },
@@ -484,7 +504,7 @@ export const pt: Content = {
     label: "agora",
     body: [
       [
-        "No Observatório, sigo colocando bases novas no lake e painéis novos na plataforma. No Milix, cuido das clínicas que já usam o sistema e do que elas pedem. E estou começando o ",
+        "No Observatório, sigo colocando bases novas no lake e painéis novos na plataforma. No Milix, cuido das clínicas que já usam o sistema e do que elas pedem. E acabei de colocar no ar o ",
         { text: "Convokator", href: "/projetos/convokator" },
         ", que avisa quem passou em concurso quando o nome sai no diário oficial.",
       ],

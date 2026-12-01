@@ -179,34 +179,42 @@ export const en: Content = {
       toponym: { name: "Convokator", note: "my own product" },
       line: "Alerts people who passed a public service exam when their name appears in the official gazette.",
       tag: "my own product",
-      kicker: "My own SaaS · in development",
+      kicker: "My own SaaS · live, invite only",
       role: "Founder and developer",
       summary:
-        "In Brazil, someone who passes a public service exam can be called up months later, by a notice published only in the official gazette and with a short deadline to respond. Convokator reads the gazettes every day and alerts the person when their name shows up, with the excerpt and a link to the edition. It's in development, with the state of Acre as the pilot.",
+        "In Brazil, someone who passes a public service exam can be called up months later, by a notice published only in the official gazette and with a short deadline to respond. Convokator reads Acre's gazettes twice a day and emails the person when their name shows up, with the excerpt, the page and a link to the edition. It has been live since November 2026, invite only.",
+      // As capturas são da página pública, que só existe em português.
+      shots: shotAlt(
+        convokatorPt,
+        "Convokator's landing page (in Portuguese): the headline \"Your name in the official gazette, sent by email\" next to a gazette clipping with the name Fulana de Tal da Silva highlighted and an \"alert sent\" stamp",
+        "The \"search Ctrl+F can't do\" section (in Portuguese): three gazette clippings show a name split across lines, a name with and without accents, and whole-word matching",
+        "Sample alert email (in Portuguese), with two matches grouped by gazette, each with date, page, excerpt and a link to open the publication",
+      ),
       details: {
         overview:
-          "It's the product rewrite of Gazette Search, a script I wrote to look for terms in Acre's official gazettes. People register their own name and the gazettes that matter to them. Every day Convokator downloads the new editions, extracts the text page by page and looks for the name. The summary says what it found and also what was read, so that silence never means the search didn't run.",
+          "It's the product rewrite of Gazette Search, a script I wrote to look for terms in Acre's official gazettes. People register a name and the ways it may be spelled. At 8 a.m. and 2 p.m., Convokator downloads the new editions of Acre's Official Gazette, the state Court gazette, the national court notices (DJEN) and Querido Diário, and compares every page with every name. Matches go out by email and stay in the dashboard, with the name highlighted in the excerpt.",
         decisions: [
           {
             problem: "Querying each gazette's site for each person doesn't hold up: the sites are slow and most don't even search by name.",
-            choice: "Each edition is downloaded once, and every monitored name is searched in its text in a single pass. Cost grows with the number of gazettes, not the number of people.",
+            choice: "Each edition is downloaded once and compared with the names of every subscriber. Cost grows with the number of gazettes, not the number of people.",
           },
           {
-            problem: "Gazette PDFs split names: line breaks, hyphens, table cells with the neighbor's text in the middle.",
-            choice: "A split or glued name is still found, and it's flagged as possible instead of being dropped. An extra alert is just a nuisance; a missed call-up is the one error that can't happen.",
+            problem: "A PDF reader's Ctrl+F looks for the exact sequence of letters. In Acre's Official Gazette, 76% of pages have a word split by a hyphen at the end of a line.",
+            choice: "The gazette text and the registered name go through the same cleanup before comparing: split words are joined, and accents and capital letters stop mattering.",
+          },
+          {
+            problem: "\"Ana de Tal\" must not match \"Mariana de Tal\", and a surname alone would match far too many people.",
+            choice: "Matching is by whole word, and every spelling of a name needs at least two words.",
           },
           {
             problem: "\"Not found\" and \"couldn't read the gazette today\" are different things.",
-            choice: "Each collection records whether the edition was read, whether there was no edition, or whether reading failed.",
-          },
-          {
-            problem: "How do you know no name is slipping through?",
-            choice: "A measurement runs over real editions and checks that every name published in them is found. It runs again on every change to the search.",
+            choice: "Each run records the result of every source in the database. A source that failed shows as an error in the dashboard, instead of looking like a quiet day.",
           },
         ],
         results: [
-          "In development. It already downloads and reads the editions of Acre's Official Gazette, the state Court Gazette and the state Prosecutor's Office gazette, and finds the names in them.",
-          "The daily summary by email and the subscriber dashboard come next.",
+          "Live since November 27, 2026, at convokator.edilberto.dev.br, with Acre as the pilot.",
+          "In 90 days, Acre's Official Gazette published 75 editions and 11,419 pages. All of them are read, including the section for the state's 22 municipalities.",
+          "Each person can follow up to 10 names, with up to 5 spellings each.",
         ],
       },
     },
@@ -349,7 +357,7 @@ export const en: Content = {
     label: "now",
     body: [
       [
-        "At the Observatory, I keep adding new sources to the lake and new dashboards to the platform. At Milix, I look after the clinics already using it and what they ask for. And I'm starting ",
+        "At the Observatory, I keep adding new sources to the lake and new dashboards to the platform. At Milix, I look after the clinics already using it and what they ask for. And I just launched ",
         { text: "Convokator", href: "/en/projects/convokator" },
         ", which alerts people who passed a public service exam when their name appears in the official gazette.",
       ],
