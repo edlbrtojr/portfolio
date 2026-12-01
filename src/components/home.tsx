@@ -74,7 +74,7 @@ export function Home({ locale }: { locale: Locale }) {
             {c.now.label}
           </h2>
           <div className="diario">
-            {/* Mês em que o texto foi escrito: diz se o "agora" ainda vale. */}
+            {/* O id "agora" ficou do rótulo antigo: links e a cena do rio dependem dele. */}
             <p className="col diario-cabecalho">{c.now.signature}</p>
             <Prose paragraphs={c.now.body} idPrefix="nota-agora" pClass="diario-p" {...copy} />
           </div>

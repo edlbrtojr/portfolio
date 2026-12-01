@@ -111,8 +111,10 @@ export type Content = {
   projects: Project[];
   archive: ArchiveItem[];
   /**
-   * Entrada de diário. `signature` é o mês em que o texto foi escrito: mostrar
-   * a data de hoje calculada no navegador fingiria um texto sempre recém-escrito.
+   * Entrada de diário. `signature` é só o lugar, sem data: o mês fixo envelhecia
+   * e cobrava atualização manual (decisão de 2026-12-01). A data de hoje
+   * calculada no navegador também não serve: fingiria um texto sempre
+   * recém-escrito. Por isso o texto do `body` não pode depender de quando foi lido.
    */
   now: { label: string; body: Rich[]; signature: string };
   past: { label: string; steps: Step[]; tools: string };

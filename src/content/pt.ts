@@ -14,6 +14,11 @@ import type { Content } from "./types";
 // - Detalhe de bastidor (chaves, SSO) só no currículo e na stack, não no texto.
 // O PDF do currículo segue as mesmas regras; por ser datado, pode citar
 // "3 clínicas pagantes".
+// - Nada que envelheça sozinho (pedido de 2026-12-01): sem "hoje", "agora",
+//   "acabei de", "já", "estou começando" nem intervalo que termina no ano
+//   corrente ("2025–2026" vira "desde 2025"). Número medido leva o período
+//   em datas fixas. O site pode passar meses sem ser atualizado, e o texto
+//   tem de continuar verdadeiro até a situação de fato mudar.
 
 export const pt: Content = {
   locale: "pt",
@@ -24,7 +29,7 @@ export const pt: Content = {
   },
   nav: {
     work: "trabalho",
-    now: "agora",
+    now: "o que faço",
     contact: "contato",
     resume: "Currículo",
     switchLang: "EN",
@@ -50,7 +55,7 @@ export const pt: Content = {
       " e entrego numa tela que alguém usa no dia seguinte.",
     ],
     [
-      "Hoje sou o desenvolvedor principal do ",
+      "Sou o desenvolvedor principal do ",
       { text: "data lake", href: "/projetos/observatorio-data-lake" },
       " e da ",
       { text: "plataforma de dados", href: "/projetos/observatorio-plataforma" },
@@ -77,7 +82,7 @@ export const pt: Content = {
       line: "Junta dados públicos de emprego, comércio e empresas num lugar só.",
       // A relação ("no Observatório") mora no kicker; o case não repete a nota do topônimo.
       kicker: "Engenharia de dados no Observatório · em produção",
-      year: "2025–2026",
+      year: "desde 2025",
       role: "Arquitetura e desenvolvimento principal",
       summary:
         "A base de dados do Observatório da Indústria do Acre, no Azure. Recebe dados públicos de emprego, comércio exterior e empresas, limpa, confere e deixa tudo pronto para dashboards e relatórios. Liderei a arquitetura e o desenvolvimento, junto com a equipe do Observatório.",
@@ -127,7 +132,7 @@ export const pt: Content = {
       rank: "capital",
       line: "Onde empresários e gestores do Acre consultam esses dados.",
       kicker: "Full-stack no Observatório · em produção",
-      year: "2025–2026",
+      year: "desde 2025",
       role: "Desenvolvedor principal",
       summary:
         "O site onde empresários e gestores consultam os dados do Observatório. Dashboards de emprego, salário, exportação e empresas do Acre, relatórios e resumos com IA, sem precisar baixar uma planilha. Sou o desenvolvedor principal, junto com a equipe do Observatório.",
@@ -185,10 +190,10 @@ export const pt: Content = {
       line: "Meu sistema para clínicas, com atendimento por IA no WhatsApp.",
       tag: "produto próprio",
       kicker: "SaaS próprio · com clientes pagantes",
-      year: "2025–2026",
+      year: "desde 2025",
       role: "Fundador e único desenvolvedor",
       summary:
-        "Sistema de gestão para clínicas: agenda, prontuário, financeiro e nota fiscal, com um agente de IA que atende os pacientes no WhatsApp. É o meu produto. Faço o código, a venda e o suporte, e ele já tem clínicas pagando.",
+        "Sistema de gestão para clínicas: agenda, prontuário, financeiro e nota fiscal, com um agente de IA que atende os pacientes no WhatsApp. É o meu produto. Faço o código, a venda e o suporte, e ele tem clínicas pagando.",
       stack: ["Next.js", "TypeScript", "Convex", "Asaas", "WhatsApp Cloud API", "OpenAI", "Vercel AI SDK", "Vitest", "Playwright"],
       links: [{ label: "milix.app", href: "https://milix.app" }],
       shots: [
@@ -299,7 +304,7 @@ export const pt: Content = {
         ],
         results: [
           "No ar desde 27 de novembro de 2026, em convokator.edilberto.dev.br, com o Acre como piloto.",
-          "Em 90 dias, o Diário Oficial do Acre publicou 75 edições e 11.419 páginas. Todas são lidas, inclusive a seção dos 22 municípios.",
+          "Do fim de agosto ao fim de novembro de 2026, o Diário Oficial do Acre publicou 75 edições e 11.419 páginas. Todas são lidas, inclusive a seção dos 22 municípios.",
           "Cada pessoa acompanha até 10 nomes, com até 5 formas de escrita para cada um.",
         ],
       },
@@ -501,10 +506,10 @@ export const pt: Content = {
     { title: "Intranet do Sistema FIEAC", year: "2024", description: "Refeita no SharePoint moderno, com web parts próprias." },
   ],
   now: {
-    label: "agora",
+    label: "o que faço",
     body: [
       [
-        "No Observatório, sigo colocando bases novas no lake e painéis novos na plataforma. No Milix, cuido das clínicas que já usam o sistema e do que elas pedem. E acabei de colocar no ar o ",
+        "No Observatório, coloco bases novas no lake e painéis novos na plataforma. No Milix, cuido das clínicas que usam o sistema e do que elas pedem. E criei o ",
         { text: "Convokator", href: "/projetos/convokator" },
         ", que avisa quem passou em concurso quando o nome sai no diário oficial.",
       ],
@@ -525,7 +530,7 @@ export const pt: Content = {
         ".",
       ],
     ],
-    signature: "Rio Branco, AC · novembro de 2026",
+    signature: "Rio Branco, AC",
   },
   past: {
     label: "antes",
@@ -533,7 +538,7 @@ export const pt: Content = {
       { year: "2016", title: "Letras", text: "Licenciatura em língua inglesa na Universidade Federal do Acre." },
       { year: "2021", title: "Sala de aula", text: "Professor de inglês na rede estadual, enquanto cursava Sistemas de Informação na Estácio. No mesmo ano, um estágio de help desk na Uninorte." },
       { year: "2023", title: "Suporte", text: "Estagiário de TI na UNITEC, do Sistema FIEAC: chamados e os primeiros aplicativos internos." },
-      { year: "2024", title: "Automação", text: "Assistente de TI: Power Apps, Power Automate, Python e a nova intranet do Sistema FIEAC." },
+      { year: "2024", title: "Automação", text: "Assistente de TI: Power Apps, Power Automate, Python e a reforma da intranet do Sistema FIEAC." },
       { year: "2025", title: "Dados", text: "Analista de TI no Observatório da Indústria, à frente do data lake e da plataforma. E o Milix, por conta própria." },
     ],
     tools: "No dia a dia: Python, PySpark, Databricks, Azure, TypeScript, Next.js e PostgreSQL.",
@@ -625,7 +630,7 @@ export const pt: Content = {
     decisions: "Decisões",
     problem: "Problema",
     choice: "O que fiz",
-    results: "Onde está hoje",
+    results: "Resultados",
     nextProject: "próximo projeto",
     notFoundTitle: "Aqui o mapa acaba.",
     notFoundBody: "A página que você procurou não existe ou mudou de endereço.",

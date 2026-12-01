@@ -15,7 +15,7 @@ export const en: Content = {
   },
   nav: {
     work: "work",
-    now: "now",
+    now: "what I do",
     contact: "contact",
     resume: "Resume",
     switchLang: "PT",
@@ -63,6 +63,7 @@ export const en: Content = {
       toponym: { name: "Data Lake", note: "Acre Industry Observatory" },
       line: "Brings public data on jobs, trade and companies into one place.",
       kicker: "Data engineering at the Observatory · in production",
+      year: "since 2025",
       role: "Architecture and lead development",
       summary:
         "The Acre Industry Observatory's data foundation, on Azure. It takes in public data on jobs, foreign trade and companies, cleans it, checks it and gets it ready for dashboards and reports. I led the architecture and development, together with the Observatory team.",
@@ -101,6 +102,7 @@ export const en: Content = {
       toponym: { name: "Data Platform", note: "Acre Industry Observatory" },
       line: "Where business owners and managers in Acre explore that data.",
       kicker: "Full-stack at the Observatory · in production",
+      year: "since 2025",
       role: "Lead developer",
       summary:
         "The site where business owners and managers explore the Observatory's data. Dashboards on Acre's jobs, wages, exports and companies, reports and AI summaries, without downloading a spreadsheet. I'm the lead developer, working with the Observatory team.",
@@ -142,9 +144,10 @@ export const en: Content = {
       line: "My clinic management software, with AI customer service on WhatsApp.",
       tag: "my own product",
       kicker: "My own SaaS · paying customers",
+      year: "since 2025",
       role: "Founder and sole developer",
       summary:
-        "Clinic management software: scheduling, patient records, finance and invoicing, with an AI agent that answers patients on WhatsApp. It's my own product. I write the code, sell it and run support, and clinics already pay for it.",
+        "Clinic management software: scheduling, patient records, finance and invoicing, with an AI agent that answers patients on WhatsApp. It's my own product. I write the code, sell it and run support, and clinics pay for it.",
       shots: shotAlt(milixPt, "Milix demo with sample data: today's schedule next to a WhatsApp chat where the patient confirms her slot", "Milix home page: Your clinic, all in tune."),
       details: {
         overview:
@@ -213,7 +216,7 @@ export const en: Content = {
         ],
         results: [
           "Live since November 27, 2026, at convokator.edilberto.dev.br, with Acre as the pilot.",
-          "In 90 days, Acre's Official Gazette published 75 editions and 11,419 pages. All of them are read, including the section for the state's 22 municipalities.",
+          "From late August to late November 2026, Acre's Official Gazette published 75 editions and 11,419 pages. All of them are read, including the section for the state's 22 municipalities.",
           "Each person can follow up to 10 names, with up to 5 spellings each.",
         ],
       },
@@ -354,10 +357,10 @@ export const en: Content = {
     { ...pt.archive[6], title: "FIEAC System intranet", description: "Rebuilt on modern SharePoint, with custom web parts." },
   ],
   now: {
-    label: "now",
+    label: "what I do",
     body: [
       [
-        "At the Observatory, I keep adding new sources to the lake and new dashboards to the platform. At Milix, I look after the clinics already using it and what they ask for. And I just launched ",
+        "At the Observatory, I add new sources to the lake and new dashboards to the platform. At Milix, I look after the clinics using it and what they ask for. And I built ",
         { text: "Convokator", href: "/en/projects/convokator" },
         ", which alerts people who passed a public service exam when their name appears in the official gazette.",
       ],
@@ -374,7 +377,7 @@ export const en: Content = {
         ".",
       ],
     ],
-    signature: "Rio Branco, Brazil · November 2026",
+    signature: "Rio Branco, Brazil",
   },
   past: {
     label: "before",
@@ -382,7 +385,7 @@ export const en: Content = {
       { year: "2016", title: "Languages", text: "A teaching degree in English at the Federal University of Acre." },
       { year: "2021", title: "Classroom", text: "English teacher in Acre's public schools while studying Information Systems. The same year, a help desk internship at Uninorte." },
       { year: "2023", title: "Support", text: "IT intern at UNITEC, part of the FIEAC System: tickets and my first internal apps." },
-      { year: "2024", title: "Automation", text: "IT assistant: Power Apps, Power Automate, Python and the FIEAC System's new intranet." },
+      { year: "2024", title: "Automation", text: "IT assistant: Power Apps, Power Automate, Python and the rebuild of the FIEAC System's intranet." },
       { year: "2025", title: "Data", text: "IT analyst at the Industry Observatory, leading the data lake and the platform. And Milix, on my own." },
     ],
     tools: "Day to day: Python, PySpark, Databricks, Azure, TypeScript, Next.js and PostgreSQL.",
@@ -463,7 +466,7 @@ export const en: Content = {
     decisions: "Decisions",
     problem: "Problem",
     choice: "What I did",
-    results: "Where it stands",
+    results: "Results",
     nextProject: "next project",
     notFoundTitle: "This is where the map ends.",
     notFoundBody: "The page you're looking for doesn't exist or has moved.",
